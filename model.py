@@ -1,7 +1,7 @@
 from sklearn.ensemble import ExtraTreesClassifier
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 
-# Hocanın istediği: Algoritma parametrelerini bir değişkende tutuyoruz
+# Algoritma parametrelerini bir değişkende tutuyoruz
 parametreler = {
     "n_estimators": 100,        # Kurulacak karar ağacı sayısı
     "max_depth": 10,            # Ağaçların maksimum derinliği (ezberlemeyi önler)
@@ -22,7 +22,7 @@ def modeli_calistir(X_train, X_test, y_train, y_test):
     # 3. Hiç görmediği test verisiyle tahmin yaptırıyoruz
     tahminler = model.predict(X_test)
 
-    # 4. Hocanın istediği: 4 metriği hesaplayıp bir değişkende tutuyoruz
+    # 4. metriği hesaplayıp bir değişkende tutuyoruz
     sonuclar = {
         "Accuracy": accuracy_score(y_test, tahminler),
         "Precision": precision_score(y_test, tahminler, zero_division=0),
