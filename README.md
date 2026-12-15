@@ -15,7 +15,7 @@ Bu projede Kaggle üzerinde yer alan **Heart Disease Dataset** (`heart_disease.c
 - `min_samples_split`: 5
 - `criterion`: `"gini"`
 - `class_weight`: `"balanced"`
-- `random_state`: 42
+- `random_state`: 50
 
 ## Değerlendirme Metrikleri (`sonuclar`)
 | Metrik | Skor |
