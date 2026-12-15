@@ -1,0 +1,73 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import ExtraTreesClassifier
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+
+# ==========================================
+# 1. VERİ İŞLEME BÖLÜMÜ (veri_isleme.py)
+# ==========================================
+# CSV dosyasını okuyoruz
+df = pd.read_csv("heart_disease.csv")
+
+# Hedef sütunu (Kalp Hastalığı Durumu) ayırıyoruz: Yes -> 1, No -> 0
+df = df.dropna(subset=["Heart Disease Status"])
+y = df["Heart Disease Status"].map({"Yes": 1, "No": 0})
+X = df.drop("Heart Disease Status", axis=1)
+
+# Alkol sütunundaki boşluklar aslında "Yok" (None) demek, onları dolduruyoruz
+if "Alcohol Consumption" in X.columns:
+    X["Alcohol Consumption"] = X["Alcohol Consumption"].fillna("Yok")
+
+# Diğer sütunlardaki boş hücreleri dolduruyoruz
+for sutun in X.columns:
+    if X[sutun].dtype == "object":
+        X[sutun] = X[sutun].fillna(X[sutun].mode()[0])
+    else:
+        X[sutun] = X[sutun].fillna(X[sutun].mean())
+
+# Yazı (metin) sütunlarını makinenin anlayacağı 0 ve 1'lere çeviriyoruz
+X = pd.get_dummies(X, drop_first=True)
+
+# Verinin %80'ini eğitim, %20'sini test için ayırıyoruz
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=50, stratify=y
+)
+
+# ==========================================
+# 2. MODEL VE PARAMETRELER BÖLÜMÜ (model.py)
+# ==========================================
+parametreler = {
+    "n_estimators": 100,        # Kurulacak karar ağacı sayısı
+    "max_depth": 10,            # Ağaçların maksimum derinliği (ezberlemeyi önler)
+    "min_samples_split": 5,     # Bir dalın ikiye bölünmesi için en az satır sayısı
+    "criterion": "gini",        # Ağacın dallanma kalitesini ölçme yöntemi
+    "class_weight": "balanced", # %80 sağlıklı - %20 hasta dengesizliğini dengeler
+    "random_state": 50          # Her çalıştırmada aynı sonucu almak için sabit sayı
+}
+
+# Modeli belirlediğimiz parametrelerle oluşturup eğitiyoruz
+model = ExtraTreesClassifier(**parametreler)
+model.fit(X_train, y_train)
+
+# Test verisiyle tahmin yaptırıyoruz
+tahminler = model.predict(X_test)
+
+# 4 metriği hesaplayıp bir değişkende tutuyoruz
+sonuclar = {
+    "Accuracy": accuracy_score(y_test, tahminler),
+    "Precision": precision_score(y_test, tahminler, zero_division=0),
+    "Recall": recall_score(y_test, tahminler, zero_division=0),
+    "F1_Score": f1_score(y_test, tahminler, zero_division=0)
+}
+
+# ==========================================
+# 3. SONUÇLARI YAZDIRMA BÖLÜMÜ (main.py)
+# ==========================================
+print("Kullanılan Algoritma: ExtraTreesClassifier")
+print("\n--- Model Parametreleri ---")
+for isim, deger in parametreler.items():
+    print(f"{isim}: {deger}")
+
+print("\n--- Değerlendirme Metrikleri ---")
+for metrik, skor in sonuclar.items():
+    print(f"{metrik}: {skor:.4f}")
