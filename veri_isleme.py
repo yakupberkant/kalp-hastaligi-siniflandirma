@@ -28,7 +28,7 @@ def veri_hazirla(dosya_adi):
 
     # 6. Verinin %80'ini eğitim, %20'sini test için ayırıyoruz
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, random_state=42, stratify=y
+        X, y, test_size=0.2, random_state=50, stratify=y
     )
 
     return X_train, X_test, y_train, y_test
