@@ -8,7 +8,7 @@ parametreler = {
     "min_samples_split": 5,     # Bir dalın ikiye bölünmesi için en az satır sayısı
     "criterion": "gini",        # Ağacın dallanma kalitesini ölçme yöntemi
     "class_weight": "balanced", # %80 sağlıklı - %20 hasta dengesizliğini dengeler
-    "random_state": 42          # Her çalıştırmada aynı sonucu almak için sabit sayı
+    "random_state": 50          # Her çalıştırmada aynı sonucu almak için sabit sayı
 }
 
 
